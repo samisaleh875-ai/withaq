@@ -1,0 +1,74 @@
+/* مقتطف ستايل مِعراج: الهيدر والنافيجيشن فقط */
+:root{
+  --bg:#0f1f38;--bg-2:#152a4a;--panel:#182b4d;--panel-2:#1e3459;--hdr:rgba(15,31,56,.86);--glow:rgba(40,72,120,.55);--glow-0:rgba(40,72,120,0);
+  --gold:#e4c079;--gold-2:#f4e6c2;--gold-3:#b98f3e;--gold-soft:rgba(228,192,121,.22);
+  --ink:#f9fbff;--muted:#d3dff1;--line:rgba(228,192,121,.22);
+  --card-1:rgba(33,54,90,.92);--card-2:rgba(21,36,63,.94);
+  --ff-d:"Noto Naskh Arabic","Amiri","Traditional Arabic","Times New Roman",serif;
+  --ff-t:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  --ok:#7fd8a5;--warn:#f0c66b;
+}
+.wrap{max-width:1220px;margin-inline:auto;padding-inline:22px}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--gold);color:#1a1206;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{inset-inline-start:12px}
+.d-navy{background:linear-gradient(135deg,#0f1f38,#e4c079)}
+/* ---- الترويسة ---- */
+header{position:sticky;top:0;z-index:40;background:var(--hdr);backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-soft)}
+html[data-theme="light"] header{background:rgba(255,253,248,.92)}
+.bar{display:flex;align-items:center;gap:12px;min-height:76px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+nav.main{display:flex;gap:4px;margin-inline:auto;overflow-x:auto;scrollbar-width:none}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a{white-space:nowrap;font-size:15px;font-weight:600;color:var(--ink);padding:9px 11px;border-radius:10px;
+  border:1px solid var(--gold-soft);transition:.18s}
+nav.main a:hover{background:rgba(228,192,121,.12);border-color:rgba(228,192,121,.6)}
+nav.main a[aria-current="page"]{background:linear-gradient(180deg,#f6e8c4,#d7ae62);color:#231806;font-weight:700;
+  border-color:transparent;box-shadow:0 8px 20px -12px rgba(228,192,121,.9)}
+.tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.tsearch{position:relative;width:200px}
+.tsearch input{width:100%;height:42px;border-radius:11px;border:1px solid var(--gold-soft);background:var(--panel);
+  color:var(--ink);font:inherit;font-size:15px;padding:0 40px 0 12px}
+.tsearch input::placeholder{color:var(--muted)}
+.tsearch input:focus{outline:2px solid rgba(228,192,121,.6);outline-offset:1px}
+.tsearch button{position:absolute;inset-inline-start:5px;top:6px;width:30px;height:30px;border:0;border-radius:8px;
+  background:transparent;color:var(--gold);display:grid;place-items:center;cursor:pointer}
+.ibtn{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:var(--gold);cursor:pointer;
+  border:1px solid var(--gold-soft);background:var(--panel)}
+.ibtn:hover{border-color:rgba(228,192,121,.6);background:rgba(228,192,121,.10)}
+.tsearch .i{width:17px;height:17px}
+.reader .rnav{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-top:1px solid var(--line)}
+.reader .rnav button{padding:10px 16px;border-radius:10px;border:1px solid var(--gold-soft);background:var(--panel-2);
+  color:var(--gold-2);font-weight:700;cursor:pointer}
+.reader .rnav button:disabled{opacity:.45;cursor:default}
+.tsearch{width:180px}
+nav.main{display:none}
+.tsearch{order:2;width:auto;flex:1 1 150px}
+.brand{order:1}
+.tools{order:2;flex:1 1 100%;min-width:0;gap:5px}
+.tsearch{flex:1 1 auto;width:auto;min-width:0}
+.ibtn{width:34px;height:34px;border-radius:9px}
+/* زر أيقونة الألوان: نفس لون وشكل أزرار الهيدر بالظبط */
+.tools .sc-wrap .sc-btn{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  color:var(--gold);border:1px solid var(--gold-soft);background:var(--panel);
+  box-shadow:none;transform:none;
+}
+.tools .sc-wrap .sc-btn:hover{border-color:rgba(228,192,121,.6);background:rgba(228,192,121,.10);transform:none;box-shadow:none}
+.tools .sc-wrap .sc-btn .sc-wheel,
+.tools .sc-wrap .sc-btn .sc-wheel svg{color:inherit}
+.tools .sc-wrap .sc-btn .sc-wheel svg{width:20px;height:20px}
+@media(max-width:760px){
+.tools .sc-wrap .sc-btn{width:34px;height:34px;border-radius:9px}
+}
+/* لون الموقع: ودجت واحد موحّد (sami-colors.js) — الزر القديم اتشال، والثيم ما يكسرش التباين */
+.tools .sc-wrap{display:none!important}
+html[data-jqt] header .bar{background:transparent!important}
+html[data-jqt] header .bname,html[data-jqt] header .btag,html[data-jqt] header .main a,html[data-jqt] header .ibtn{color:#fdf9ee!important}
+/* ودجت الثيمات بيدهن .wrap بلون البطاقة — ده كان بيغطي صورة الهيرو */
+html[data-jqt] .hero .wrap,html[data-jqt] .hero-in{background:transparent!important}
+html[data-jqt] section.hero div.wrap.hero-in,html[data-jqt] section.hero .wrap{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+/* header color button matches the other header icons */
+header .sc-colorbtn{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;margin:0!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:none!important}
+@media (max-width:600px){
+header .sc-colorbtn{width:34px!important;height:34px!important;min-width:34px!important}
+}
