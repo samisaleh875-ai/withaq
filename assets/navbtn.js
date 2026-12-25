@@ -168,3 +168,48 @@
     }
   } catch (e) {}
 })();
+
+/* درج القائمة: زر ☰ في الهيدر كان موجود من غير درج في الصفحة، فكان ميت.
+   نفس درج مِعراج بالظبط (نفس الكلاسات والـCSS في miraj-assets/header.css). */
+(function () {
+  'use strict';
+  var LINKS = [
+    ['/miraj/', 'الرئيسية'],
+    ['/miraj/library', 'المكتبة'],
+    ['/miraj/sections', 'الأقسام'],
+    ['/miraj/authors', 'المؤلفون'],
+    ['/miraj/series', 'السلاسل'],
+    ['/miraj/most-read/', 'مختارات'],
+    ['/miraj/libraries', 'المكتبات']
+  ];
+  function build() {
+    if (document.querySelector('.drawer')) return;
+    if (!document.querySelector('[data-open-drawer]')) return;
+    var d = document.createElement('div');
+    d.className = 'drawer';
+    d.setAttribute('data-open', '0');
+    var html = '<button class="scrim" type="button" data-close-drawer aria-label="إغلاق"></button>'
+      + '<div class="panel"><button class="x" type="button" data-close-drawer>إغلاق ✕</button>'
+      + '<h2>القائمة</h2>';
+    for (var i = 0; i < LINKS.length; i++) {
+      html += '<a href="' + LINKS[i][0] + '">' + LINKS[i][1] + '</a>';
+    }
+    d.innerHTML = html + '</div>';
+    /* الـCSS في withaq بيمشي على header .drawer — فالدرج لازم يكون جوه الهيدر */
+    (document.querySelector('header') || document.body).appendChild(d);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-drawer]')) {
+        d.setAttribute('data-open', '1');
+        var f = d.querySelector('a');
+        if (f) f.focus();
+        return;
+      }
+      if (e.target.closest('[data-close-drawer]')) d.setAttribute('data-open', '0');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && d.getAttribute('data-open') === '1') d.setAttribute('data-open', '0');
+    });
+  }
+  if (document.readyState !== 'loading') build();
+  else document.addEventListener('DOMContentLoaded', build);
+})();
