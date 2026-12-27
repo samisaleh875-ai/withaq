@@ -195,6 +195,17 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       } catch (_) {}
     }
     avoidOverlap();
+    /* ٢٧ ديسمبر ٢٠٢٦: زر التثبيت العائم (si-fab) بيتولد بعد إقلاع الأداة،
+       فكان ممكن يظهر فوق شريط الوصول واللغة. نراقب ظهوره ونرفع نفسنا فوقه. */
+    try {
+      var _fabWatch = new MutationObserver(function () {
+        if (!document.querySelector('.si-fab')) return;
+        try { _fabWatch.disconnect(); } catch (e) {}
+        avoidOverlap();
+        setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 0);
+      });
+      _fabWatch.observe(document.body, { childList: true });
+    } catch (e) {}
     addEventListener('resize', function () {
       avoidOverlap();
     }, {
