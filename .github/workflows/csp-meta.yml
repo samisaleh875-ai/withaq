@@ -23,12 +23,14 @@ jobs:
           for dirpath, dirs, files in os.walk("."):
               dirs[:] = [d for d in dirs if d not in (".git", ".github", "node_modules")]
               for f in files:
-                  if not f.endswith(".html"):
+                  if not (f.endswith(".html") or f == "index"):
                       continue
                   p = os.path.join(dirpath, f)
                   try:
                       s = io.open(p, encoding="utf-8").read()
                   except Exception:
+                      continue
+                  if "<html" not in s.lower() and "<head" not in s.lower():
                       continue
                   o = s
                   for a, b in reps:
@@ -53,5 +55,5 @@ jobs:
           git config user.email "security-bot@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "security: add CSP + referrer meta, fix stale pages.dev links"
+          git commit -m "security: add CSP + referrer meta to withaq root page"
           git push
