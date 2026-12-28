@@ -65,7 +65,8 @@ html[dir="rtl"] .si-btn:hover .si-dir,html[dir="rtl"] .si-btn:focus-visible .si-
 
 /* ٢٨ ديسمبر ٢٠٢٦ — زرار الوصول (sami-a11y) كان فوق البرج (si-fab) بتراكب ٤٦×٣٨px على الموبايل.
    البرج يطلع فوقه بـ١٢px. لازم السطر ده ييجي **بعد** قاعدة body:has(.si-bar) .si-fab اللي فوق،
-   عشان نفس الـspecificity والقاعدة الأخيرة هي اللي بتفوز. */
+   بس مش كفاية: :has(.si-bar) أقوى من :has(sami-a11y) في الحساب (0,2,1 ضد 0,1,2)، فقاعدة الشريط كانت بتكسب. السطر التاني ده بيجمع الاتنين فبيبقى (0,2,2) ويكسب. */
 @media (max-width:700px){
-  body:has(sami-a11y) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 105px)}
+  body:has(sami-a11y) .si-fab,
+  body:has(sami-a11y):has(.si-bar) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 105px)}
 }
