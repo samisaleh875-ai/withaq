@@ -1,0 +1,20 @@
+{
+ "schema": 2,
+ "app": "وثاق",
+ "package": "com.samisaleh.withaq",
+ "versionCode": 4,
+ "versionName": "1.2",
+ "apk": "https://samisaleh875-ai.github.io/sami-apps/withaq/app.apk",
+ "bytes": 443643,
+ "sizeBytes": 443643,
+ "sha256": "93feaf047196c10a2898096c8641b9a3bab3575d07477bddbc754543eedf75b4",
+ "updated": "2026-12-28",
+ "notes": "تحديث جوّه التطبيق",
+ "latest": {
+  "version": "1.2",
+  "versionCode": 4,
+  "url": "https://samisaleh875-ai.github.io/sami-apps/withaq/app.apk",
+  "bytes": 443643,
+  "sha256": "93feaf047196c10a2898096c8641b9a3bab3575d07477bddbc754543eedf75b4"
+ }
+}
