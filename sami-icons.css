@@ -55,3 +55,17 @@ html[dir="rtl"] .si-btn:hover .si-dir,html[dir="rtl"] .si-btn:focus-visible .si-
   background:color-mix(in srgb,currentColor 6%,#fff);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .si-fab .si-btn{width:44px;height:44px;min-width:44px;border-radius:14px}
 .si-fab .si-btn .si{width:24px;height:24px}
+
+/* ٢٨ ديسمبر ٢٠٢٦ — في المكان الجديد /withaq/ البرج (si-fab) رجع راكب على شريط الأيقونات (si-bar):
+   الموبايل 390: الشريط y813..832 والبرج y702..832 ⇒ تراكب ٥٢×١٩px.
+   القاعدة دي بتطلّع البرج فوق الشريط بـ٢٤px. تتضاف في آخر withaq/sami-icons.css */
+@media (max-width:700px){
+  body:has(.si-bar) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 55px)}
+}
+
+/* ٢٨ ديسمبر ٢٠٢٦ — زرار الوصول (sami-a11y) كان فوق البرج (si-fab) بتراكب ٤٦×٣٨px على الموبايل.
+   البرج يطلع فوقه بـ١٢px. لازم السطر ده ييجي **بعد** قاعدة body:has(.si-bar) .si-fab اللي فوق،
+   عشان نفس الـspecificity والقاعدة الأخيرة هي اللي بتفوز. */
+@media (max-width:700px){
+  body:has(sami-a11y) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 105px)}
+}
