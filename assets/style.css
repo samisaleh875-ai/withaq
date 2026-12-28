@@ -83,7 +83,9 @@ a{color:inherit;text-decoration:none}
 }
 .hero h1{
   font-family:var(--font-logo);font-size:clamp(56px,9vw,104px);line-height:1.15;
-  background:linear-gradient(180deg,#f0d68a,var(--gold) 70%,#9a7b22);
+  /* ٢٨ ديسمبر ٢٠٢٦ — تباين: التدرّج الفاتح كان ١٫٣٥:١ على الخلفية الفاتحة.
+     أفتح محطة بقت ٤٫٠٤:١ والأغمق ٦٫٩:١. الوضع الليلي بياخد التدرّج الأصلي تحت. */
+  background:linear-gradient(180deg,#9a6f10,#7a5a0e 70%,#5a4207);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:0 24px 60px rgba(224, 184, 74,.15);
 }
@@ -1108,3 +1110,10 @@ a.lib-hit .body p.top-why { color:#3f5262 !important; }
 #samiAppsBlock .sa-desc{color:#2A3A47;opacity:1}
 #samiAppsBlock .sa-meta{color:#3E4F5E;opacity:1}
 #samiAppsBlock .sa-dl{background:#0b5c88;color:#ffffff}
+
+/* الوضع الليلي: الخلفية غامقة، فالتدرّج الذهبي الفاتح هو الصح. */
+html[data-jqt="night"] .hero h1,
+html[data-jqt="charcoal"] .hero h1{
+  background:linear-gradient(180deg,#f0d68a,var(--gold,#e0b84a) 70%,#9a7b22);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
