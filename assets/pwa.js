@@ -4,7 +4,16 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
+      /* عامل الخدمة بنطاق وِثاق وحده: /withaq/sw.js.
+         قبل كده كنا بنسجّل '/sw.js' على جذر الأصل، وده كان بيخلي العامل يغطي كل المواقع على نفس الأصل. */
+      try {
+        navigator.serviceWorker.getRegistration('/').then(function (r) {
+          if (r && r.scope === location.origin + '/' && r.active && r.active.scriptURL === location.origin + '/sw.js') {
+            r.unregister();
+          }
+        }).catch(function () {});
+      } catch (err) {}
+      navigator.serviceWorker.register('/withaq/sw.js').catch(function () {});
     });
   }
 
